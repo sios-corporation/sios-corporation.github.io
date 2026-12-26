@@ -1,0 +1,53 @@
+<header>
+	<div class="wrap bar">
+		<a class="brand" href="/">
+			<img src="/assets/images/sios-corporation.png" width="44" height="44" alt="">
+			SIOS
+			<span>Corporation</span>
+		</a>
+		<nav id="navigation" aria-label="Main">
+			{% for label, link in [('Home','/'),('Projects','/projects.html'),('Docs',docs),('About','/about.html')] %}
+				<a
+					href="{{ link }}"
+					{% if url == link or (link == docs and url.startswith(docs)) %}
+						aria-current="page"
+					{% endif %}
+				>
+					{{ label }}
+				</a>
+			{% endfor %}
+		</nav>
+		<div class="tools">
+			<button id="find" aria-label="Search" title="Search (Ctrl + K)">{{ icon('search') }}</button>
+			<button id="theme" aria-label="Switch theme">◐</button>
+			<a class="github" href="{{ repo.html_url if product else site.github }}">
+				{{ icon('github') }}
+				<span>GitHub</span>
+				{{ icon('external-link') }}
+			</a>
+			<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+				{{ icon('menu') }}
+			</button>
+		</div>
+	</div>
+</header>
+{% if product %}
+	<div class="sub">
+		<div class="wrap row">
+			<a href="{{ b }}">
+				<img width="32" height="32" src="{{ logo }}" alt="">
+				Bootloader
+			</a>
+			{% for label, link in [('Overview',b),('Docs',docs),('Releases',b+'releases.html')] %}
+				<a
+					href="{{ link }}"
+					{% if url == link or (link == docs and url.startswith(docs)) %}
+						aria-current="page"
+					{% endif %}
+				>
+					{{ label }}
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+{% endif %}

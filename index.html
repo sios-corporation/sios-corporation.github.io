@@ -1,0 +1,35 @@
+{% extends 'templates/base.html' %}
+{% set title = 'Open-source system software' %}
+{% set description = site.intro %}
+{% block content %}
+	<section class="hero">
+		<canvas aria-hidden="true"></canvas>
+		<div class="wrap">
+			<div class="eyebrow">Independent engineering</div>
+			<h1>
+				System software.
+				<br>
+				<em>Open by design.</em>
+			</h1>
+			<p class="lead">{{ site.intro }}</p>
+			<div class="actions">
+				<a class="primary" href="#projects">Explore projects {{ icon('arrow-right') }}</a>
+				<a class="button" href="{{ site.github }}">{{ icon('github') }} GitHub</a>
+			</div>
+		</div>
+	</section>
+	<section id="projects" class="wrap block">
+		<div class="row heading">
+			<h2>Featured project</h2>
+			<a href="/projects.html">All projects {{ icon('arrow-right') }}</a>
+		</div>
+		{% set project=projects[0] %}
+		{% include 'templates/project-card.html' %}
+	</section>
+	<section id="about" class="wrap block">
+		<div class="eyebrow">About SIOS</div>
+		<h2>From firmware to the kernel</h2>
+		<p class="lead">We build and document the code that runs before an operating system takes control.</p>
+		<a class="textlink" href="/about.html">About the project →</a>
+	</section>
+{% endblock %}

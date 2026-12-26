@@ -1,0 +1,65 @@
+.icon {
+	width: 19px;
+	height: 19px;
+	display: inline-block;
+	background: currentColor;
+	mask: var(--svg) center/contain no-repeat;
+	flex: none;
+}
+
+.i-arrow-right {
+	--svg: url(/assets/icons/arrow-right.svg);
+}
+
+.i-book {
+	--svg: url(/assets/icons/book.svg);
+}
+
+.i-check {
+	--svg: url(/assets/icons/check.svg);
+}
+
+.i-close {
+	--svg: url(/assets/icons/close.svg);
+}
+
+.i-copy {
+	--svg: url(/assets/icons/copy.svg);
+}
+
+.i-cpu {
+	--svg: url(/assets/icons/cpu.svg);
+}
+
+.i-download {
+	--svg: url(/assets/icons/download.svg);
+}
+
+.i-external-link {
+	--svg: url(/assets/icons/external-link.svg);
+}
+
+.i-github {
+	--svg: url(/assets/icons/github.svg);
+}
+
+.i-layers {
+	--svg: url(/assets/icons/layers.svg);
+}
+
+.i-menu {
+	--svg: url(/assets/icons/menu.svg);
+}
+
+.i-search {
+	--svg: url(/assets/icons/search.svg);
+}
+
+.i-settings {
+	--svg: url(/assets/icons/settings.svg);
+}
+
+.i-terminal {
+	--svg: url(/assets/icons/terminal.svg);
+}
+

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+	{% for path in ['', 'about.html','projects.html','sios-bootloader/','sios-bootloader/releases.html','sios-bootloader/docs/','sios-bootloader/docs/installation.html','sios-bootloader/docs/configuration.html','sios-bootloader/docs/architecture.html'] %}
+		<url>
+			<loc>{{ site.base }}/{{ path }}</loc>
+			{% if path=='sios-bootloader/' %}
+				{% for image in ['bootloader-logo','boot-menu','boot-test']+(['tui-boot-menu'] if tui else []) %}
+					<image:image>
+						<image:loc>{{ site.base }}/{{ path }}assets/{{ image }}.png</image:loc>
+					</image:image>
+				{% endfor %}
+			{% endif %}
+		</url>
+	{% endfor %}
+</urlset>

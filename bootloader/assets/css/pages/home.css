@@ -1,0 +1,86 @@
+.sub {
+	border-bottom: 1px solid var(--line);
+}
+
+.sub .row {
+	min-height: 58px;
+	gap: 24px;
+}
+
+.sub a {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.sub a:first-child {
+	margin-right: auto;
+	color: var(--text);
+	font-weight: bold;
+}
+
+.product {
+	display: grid;
+	grid-template-columns: .92fr 1.08fr;
+	align-items: center;
+	gap: 5%;
+}
+
+.product h1 {
+	font-size: clamp(48px,7vw,88px);
+}
+
+.product>div {
+	min-width: 0;
+}
+
+.tabs {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.tabs button {
+	border-radius: 7px;
+	color: var(--muted);
+	font-size: 14px;
+	padding: 6px 12px;
+}
+
+.tabs button[aria-pressed=true] {
+	background: #9c75ff20;
+	color: var(--accent);
+}
+
+.stats {
+	display: flex;
+	gap: 24px;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	padding: 28px;
+	border-block: 1px solid var(--line);
+}
+
+.stats strong {
+	display: block;
+	font: 18px var(--mono);
+	margin-top: 6px;
+}
+
+@media(max-width:850px) {
+	.product {
+		grid-template-columns: 1fr;
+		gap: 34px;
+	}
+	.sub .row {
+		gap: 12px;
+		font-size: 13px;
+	}
+	.sub img {
+		display: none;
+	}
+	.tabs button {
+		padding: 6px;
+	}
+}
+

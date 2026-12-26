@@ -1,0 +1,69 @@
+dialog {
+	background: var(--panel);
+	color: var(--text);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 22px;
+	width: min(94%,590px);
+}
+
+dialog::backdrop {
+	background: #03030bc9;
+	backdrop-filter: blur(6px);
+}
+
+#viewer {
+	width: fit-content;
+	padding: 0;
+}
+
+#viewer img {
+	max-height: 85vh;
+}
+
+#viewer button {
+	position: absolute;
+	right: 6px;
+	top: 6px;
+	background: #111a;
+	color: white;
+	border-radius: 50%;
+	width: 40px;
+	height: 40px;
+	font-size: 24px;
+}
+
+#search input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	padding: 8px;
+}
+
+#results {
+	max-height: 56vh;
+	overflow: auto;
+	margin-top: 12px;
+}
+
+#results a {
+	display: block;
+	padding: 10px;
+}
+
+#results a:hover {
+	background: var(--line);
+}
+
+#toast:not(:empty) {
+	position: fixed;
+	bottom: 32px;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 10px 20px;
+	background: var(--text);
+	color: var(--bg);
+	border-radius: 12px;
+	z-index: 12;
+}
+

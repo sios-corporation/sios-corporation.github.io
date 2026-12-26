@@ -1,0 +1,24 @@
+:root {
+	color-scheme: dark;
+	--bg: #090910;
+	--panel: #11111d;
+	--text: #f6f5ff;
+	--muted: #a5a4ba;
+	--line: #ffffff1b;
+	--accent: #baa1ff;
+	--glow: #8148ff;
+	--mono: "JetBrains Mono",Consolas,monospace;
+	--radius: 18px;
+}
+
+:root[data-theme=light] {
+	color-scheme: light;
+	--bg: #f9f8ff;
+	--panel: #fff;
+	--text: #19132e;
+	--muted: #585470;
+	--line: #2c155526;
+	--accent: #6234bb;
+	--glow: #8460ec;
+}
+

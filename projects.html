@@ -1,0 +1,22 @@
+{% extends 'templates/base.html' %}
+{% set title = 'Projects' %}
+{% set description = 'Explore open-source software from SIOS Corporation.' %}
+{% block content %}
+	<section class="wrap block">
+		<div class="eyebrow">SIOS / Work</div>
+		<h1>Projects</h1>
+		<div class="actions">
+			<input id="filter" type="search" placeholder="Find a project" aria-label="Find a project">
+			<select aria-label="Category" id="category">
+				<option value="">All categories</option>
+				{% for c in projects|map(attribute="category")|unique %}
+					<option>{{ c }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		{% for project in projects %}
+			{% include 'templates/project-card.html' %}
+		{% endfor %}
+		<p id="empty" hidden>No matching projects.</p>
+	</section>
+{% endblock %}

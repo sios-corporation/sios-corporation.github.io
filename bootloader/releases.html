@@ -1,0 +1,25 @@
+{% extends 'templates/base.html' %}
+{% set title='Bootloader releases' %}
+{% set description='Download SIOS Bootloader builds and read the release history.' %}
+{% block content %}
+	<section class="wrap block narrow">
+		<div class="eyebrow">Bootloader / History</div>
+		<h1>Releases</h1>
+		<div class="actions">
+			<input id="release-filter" type="search" aria-label="Filter releases" placeholder="Search releases">
+			<select id="versions" aria-label="Jump to version">
+				<option value="">Jump to version</option>
+				{% for r in releases %}
+					<option value="r{{ r.id }}">{{ r.tag_name }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		{% for release in releases %}
+			{% include 'templates/release-card.html' %}
+		{% endfor %}
+		<p id="none" hidden>No matching releases.</p>
+		{% if 'v2.1.0' not in releases|map(attribute='tag_name')|list %}
+			<a id="efi-handoff" href="{{ docs }}architecture.html#efi-fix">EFI handoff fix</a>
+		{% endif %}
+	</section>
+{% endblock %}

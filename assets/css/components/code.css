@@ -1,0 +1,51 @@
+pre,code,kbd {
+	font: 14px/1.8 var(--mono);
+}
+
+code,kbd {
+	color: var(--accent);
+}
+
+pre {
+	background: #0b0a15;
+	overflow: auto;
+	padding: 24px;
+	padding-top: 44px;
+	border: 1px solid #ffffff20;
+	border-radius: 14px;
+	margin-block: 24px;
+	color: #e8e4ff;
+}
+
+pre code {
+	color: inherit;
+}
+
+.snippet {
+	position: relative;
+	min-width: 0;
+}
+
+.snippet button {
+	position: absolute;
+	right: 12px;
+	top: 10px;
+	color: #c8bdf1;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+}
+
+.syntax-keyword,.syntax-property {
+	color: #be9cff;
+}
+
+.syntax-string {
+	color: #9ee4d5;
+}
+
+.syntax-number {
+	color: #ffcf96;
+}
+

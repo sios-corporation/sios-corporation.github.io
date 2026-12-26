@@ -1,0 +1,28 @@
+{% set featured = project.slug=='sios-bootloader' %}
+{% set link = b if featured else site.github+'/'+project.slug %}
+<article class="card spotlight" data-category="{{ project.category }}">
+	<div>
+		<div class="row">
+			{% if featured %}
+				<img width="64" height="64" src="{{ b }}assets/bootloader-logo.png" alt="">
+				<span class="badge">{{ tag }}</span>
+			{% endif %}
+			<small>{{ project.category }}</small>
+		</div>
+		<h2>
+			<a href="{{ link }}">{{ project.name }}</a>
+		</h2>
+		<p>{{ (repo.description or project.summary) if featured else project.summary }}</p>
+		<div class="actions">
+			<a class="primary" href="{{ link }}">View project {{ icon('arrow-right') }}</a>
+			{% if featured %}
+				<a class="textlink" href="{{ docs }}">Documentation</a>
+			{% endif %}
+		</div>
+	</div>
+	{% if featured %}
+		<a class="monitor" href="{{ b }}">
+			<img src="{{ b }}assets/boot-menu.png" alt="SIOS graphical boot menu">
+		</a>
+	{% endif %}
+</article>

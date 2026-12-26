@@ -1,0 +1,5 @@
+_site/
+_input/
+__pycache__/
+.venv/
+node_modules/

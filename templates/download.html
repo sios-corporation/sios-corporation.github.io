@@ -1,0 +1,11 @@
+<div class="downloads">
+	{% for asset in release.assets %}
+		<a href="{{ asset.browser_download_url }}">
+			{{ icon('download') }}
+			<strong>{{ asset.name }}</strong>
+			<small>{{ asset.size|filesizeformat(true) }} · {{ asset.download_count }} downloads</small>
+		</a>
+	{% else %}
+		<a href="{{ release.html_url }}">View source archives ↗</a>
+	{% endfor %}
+</div>

@@ -1,0 +1,45 @@
+aside {
+	align-self: start;
+	position: sticky;
+	top: 95px;
+	max-height: calc(100vh - 120px);
+	overflow: auto;
+	font-size: 14px;
+}
+
+aside small {
+	display: block;
+	margin: 16px 0;
+}
+
+aside a {
+	display: block;
+	padding: 6px 12px;
+	color: var(--muted);
+	border-left: 1px solid var(--line);
+}
+
+aside a:hover,aside a[aria-current],aside a.active {
+	color: var(--accent);
+	border-color: currentColor;
+	background: #996aff0d;
+}
+
+@media(max-width:820px) {
+	.docs {
+		display: block;
+	}
+	aside {
+		position: static;
+		display: flex;
+		flex-wrap: wrap;
+		margin-bottom: 32px;
+	}
+	aside small,#toc {
+		display: none;
+	}
+	aside a {
+		padding: 6px 8px;
+	}
+}
+

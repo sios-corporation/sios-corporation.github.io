@@ -1,0 +1,26 @@
+{% extends 'templates/base.html' %}
+{% set title = 'About SIOS' %}
+{% set description = site.intro %}
+{% block content %}
+	<section class="wrap block about">
+		<div class="eyebrow">About the project</div>
+		<h1>SIOS Corporation</h1>
+		<p class="lead">{{ site.intro }}</p>
+		<div class="grid">
+			{% for n,h,p in [('cpu','Firmware','SIOS Bootloader gives UEFI systems a choice of graphical and text boot menus.'),('layers','Operating systems','Our Linux boot path handles physical memory, page tables and the transition out of firmware services.'),('terminal','Languages','We explore how compilers and low-level tools can make system software easier to write.')] %}
+				<article>
+					{{ icon(n) }}
+					<h2>{{ h }}</h2>
+					<p>{{ p }}</p>
+				</article>
+			{% endfor %}
+		</div>
+		<h2>Maintainer</h2>
+		<p>
+			SIOS is an independent open-source project maintained by
+			<a href="https://github.com/{{ site.author }}">{{ site.author }}</a>
+			. Report hardware issues with your firmware version, boot target and reproduction steps.
+		</p>
+		<a href="{{ repo.html_url }}/issues" class="button">Open issues ↗</a>
+	</section>
+{% endblock %}

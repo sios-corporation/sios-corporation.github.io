@@ -1,0 +1,26 @@
+.release {
+	padding-block: 38px;
+	border-bottom: 1px solid var(--line);
+	max-width: none;
+}
+
+.release h2 {
+	margin: 22px 0;
+}
+
+.release h2 a {
+	color: var(--text);
+}
+
+.release .downloads a {
+	color: var(--accent);
+}
+
+.release img {
+	height: auto;
+}
+
+#efi-handoff {
+	display: block;
+}
+

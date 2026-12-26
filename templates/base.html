@@ -1,0 +1,59 @@
+{% set b = '/sios-bootloader/' %}
+{% set product = url.startswith(b) %}
+{% set docs = b+'docs/' %}
+{% set pages = [('Overview',''),('Installation','installation.html'),('Configuration','configuration.html'),('Architecture','architecture.html')] %}
+{% set logo = b+'assets/bootloader-logo.png' if product else '/assets/images/sios-corporation.png' %}
+{% macro icon(name) %}
+	<span class="icon i-{{name}}" aria-hidden="true"></span>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{ title }} · {{ site.name }}</title>
+		<meta name="description" content="{{ description }}">
+		{% if url=='/404.html' %}
+			<meta name="robots" content="noindex">
+		{% else %}
+			<link rel="canonical" href="{{ site.base+url }}">
+		{% endif %}
+		<meta property="og:title" content="{{ title }}">
+		<meta property="og:type" content="website">
+		<meta property="og:url" content="{{ site.base+url }}">
+		<meta property="og:image" content="{{ site.base+logo }}">
+		<meta property="og:description" content="{{ description }}">
+		<meta name="twitter:card" content="summary">
+		<link rel="icon" href="{{ b if product else '/' }}assets/favicon.png">
+		<link rel="stylesheet" href="/assets/css/main.css">
+		{% if product %}
+			<link rel="stylesheet" href="{{ b }}assets/css/main.css">
+		{% endif %}
+		<script type="module" src="/assets/js/main.js"></script>
+		{% if product %}
+			<script type="module" src="{{ b }}assets/js/main.js"></script>
+		{% endif %}
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		{% include 'templates/navigation.html' %}
+		<main id="main">
+			{% block content %}
+			{% endblock %}
+		</main>
+		{% include 'templates/footer.html' %}
+		<dialog id="search">
+			<div class="row">
+				{{ icon('search') }}
+				<input placeholder="Search SIOS" aria-label="Search the site">
+				<button data-close>Esc</button>
+			</div>
+			<div id="results"></div>
+		</dialog>
+		<dialog id="viewer">
+			<button data-close aria-label="Close image">×</button>
+			<img alt="Enlarged preview">
+		</dialog>
+		<div id="toast" role="status"></div>
+	</body>
+</html>

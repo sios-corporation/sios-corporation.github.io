@@ -1,0 +1,147 @@
+header {
+	position: sticky;
+	top: 0;
+	background: color-mix(in srgb,var(--bg) 90%,transparent);
+	backdrop-filter: blur(22px);
+	border-bottom: 1px solid var(--line);
+	z-index: 8;
+}
+
+.bar,.brand,.github,#navigation,.tools {
+	display: flex;
+	align-items: center;
+}
+
+.bar {
+	justify-content: space-between;
+	height: 78px;
+	gap: 22px;
+}
+
+.brand {
+	font-weight: 700;
+	font-size: 20px;
+	letter-spacing: -.045em;
+	gap: 5px;
+}
+
+.brand img {
+	margin-right: 6px;
+}
+
+.brand span {
+	font-weight: 400;
+	color: var(--muted);
+}
+
+#navigation {
+	gap: 30px;
+}
+
+#navigation a,.tools,.sub,footer {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+#navigation a:hover,[aria-current=page],.tools :hover,footer a:hover {
+	color: var(--text);
+}
+
+#navigation [aria-current=page] {
+	color: var(--text);
+	box-shadow: 0 2px var(--accent);
+	padding-block: 6px;
+}
+
+.tools {
+	gap: 4px;
+}
+
+.tools button {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	font-size: 20px;
+}
+
+.github {
+	gap: 8px;
+	border-left: 1px solid var(--line);
+	padding-left: 20px;
+	margin-left: 10px;
+	color: var(--text);
+}
+
+.github .i-external-link {
+	width: 14px;
+}
+
+#menu {
+	display: none;
+}
+
+.skip {
+	position: fixed;
+	top: -100px;
+	left: 20px;
+	background: var(--panel);
+	padding: 12px;
+}
+
+.skip:focus {
+	top: 10px;
+	z-index: 10;
+}
+
+footer {
+	border-top: 1px solid var(--line);
+	padding: 34px 0;
+}
+
+footer a:first-child {
+	margin-right: auto;
+	color: var(--text);
+	font-weight: 600;
+}
+
+@media(max-width:900px) {
+	#navigation {
+		display: none;
+		position: absolute;
+		inset: 100% 0 auto;
+		padding: 24px;
+		background: var(--panel);
+		border-block: 1px solid var(--line);
+	}
+	#navigation.open {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: 18px;
+	}
+	#menu {
+		display: grid;
+	}
+	.bar {
+		height: 65px;
+		gap: 4px;
+	}
+	.github {
+		display: none;
+	}
+	.brand {
+		font-size: 17px;
+	}
+	.brand img {
+		width: 34px;
+		height: 34px;
+	}
+}
+
+@media(max-width:365px) {
+	.brand span {
+		display: none;
+	}
+}
+

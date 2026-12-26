@@ -1,0 +1,19 @@
+<article class="release prose" id="r{{ release.id }}">
+	{% if release.tag_name=='v2.1.0' %}
+		<span id="efi-handoff"></span>
+	{% endif %}
+	<div class="row">
+		<span class="badge">{{ release.tag_name }}</span>
+		<small>{{ (release.published_at or '')[:10] }}</small>
+		{% if release.id==latest.id %}
+			Latest stable
+		{% elif release.prerelease %}
+			Pre-release
+		{% endif %}
+	</div>
+	<h2>
+		<a href="{{ release.html_url }}">{{ release.name or release.tag_name }} ↗</a>
+	</h2>
+	{{ md((release.body or '')|replace('https://n3rz4s.github.io',site.base))|safe }}
+	{% include 'templates/download.html' %}
+</article>

@@ -1,0 +1,25 @@
+{% extends 'templates/base.html' %}
+{% block content %}
+	<div class="wrap docs block">
+		<aside>
+			<small>Documentation</small>
+			{% for label,path in pages %}
+				<a href="{{ docs+path }}" {% if url==docs+path %}aria-current="page"{% endif %}>{{ label }}</a>
+			{% endfor %}
+			<small>On this page</small>
+			<nav id="toc"></nav>
+		</aside>
+		<article class="prose">
+			<div class="eyebrow">SIOS Bootloader / {{ tag }}</div>
+			<h1>{{ title }}</h1>
+			{% if extra %}
+				<details open>
+					<summary>From the repository · {{ sha[:7] }}</summary>
+					{{ md(extra)|safe }}
+				</details>
+			{% endif %}
+			{% block article %}
+			{% endblock %}
+		</article>
+	</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{
+	"[html][css][javascript][json][jsonc][xml]": {
+		"editor.detectIndentation": false,
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4
+	}
+}

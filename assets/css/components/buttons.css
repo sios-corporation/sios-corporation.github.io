@@ -1,0 +1,56 @@
+.primary,.button,.textlink,.heading a {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+	font-weight: 600;
+	font-size: 15px;
+}
+
+.primary,.button,input,select {
+	padding: 12px 20px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--panel);
+	max-width: 100%;
+}
+
+.primary {
+	background: #bea8ff;
+	color: #170e2c;
+	border-color: transparent;
+}
+
+.primary:hover {
+	background: #d1bfff;
+}
+
+.button:hover,select:hover,input:hover {
+	border-color: var(--accent);
+}
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font: 13px var(--mono);
+	background: #8f69ff1c;
+	color: var(--accent);
+	border-radius: 6px;
+	padding: 6px 10px;
+}
+
+.badge:before {
+	content: "";
+	background: currentColor;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+}
+
+@media(max-width:500px) {
+	.primary,.button {
+		padding: 11px 14px;
+		font-size: 14px;
+	}
+}
+

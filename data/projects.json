@@ -1,0 +1,8 @@
+[
+	{
+		"slug": "sios-bootloader",
+		"name": "SIOS Bootloader",
+		"category": "Firmware",
+		"summary": "An x86_64 UEFI bootloader written in Rust. Boot Linux directly or launch another EFI application from a single menu."
+	}
+]
