@@ -18,7 +18,8 @@
 		{% else %}
 			<link rel="canonical" href="{{ site.base+url }}">
 		{% endif %}
-		<meta property="og:title" content="{{ title }}">
+		<meta property="og:title" content="{{ site.name if url == '/' else title }}">
+		<meta property="og:site_name" content="{{ site.name }}">
 		<meta property="og:type" content="website">
 		<meta property="og:url" content="{{ site.base+url }}">
 		<meta property="og:image" content="{{ site.base+logo }}">
