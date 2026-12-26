@@ -233,3 +233,76 @@ details[open] > summary .i-chevron-down {
 		overflow-wrap: anywhere;
 	}
 }
+
+.docs .pipeline-body,
+.docs .notice-title,
+.docs .docs-pagination-link,
+.docs .code-block,
+.docs .snippet {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.docs .table-container {
+	width: 100%;
+	min-width: 0;
+	overflow-x: auto;
+}
+
+.docs .table-container > table {
+	display: table;
+	width: 100%;
+	overflow: visible;
+}
+
+.docs .docs-pagination {
+	flex-wrap: wrap;
+}
+
+.docs-pagination-next {
+	margin-inline-start: auto;
+}
+
+@media (max-width: 540px) {
+	.docs .docs-pagination {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+	}
+
+	.docs .docs-pagination-link {
+		display: flex;
+		flex-wrap: wrap;
+		width: 100%;
+		gap: 4px 8px;
+	}
+
+	.docs .docs-pagination-link > span:not(.icon) {
+		flex-basis: 100%;
+		color: var(--muted);
+		font-size: 13px;
+	}
+
+	.docs .docs-pagination-next {
+		justify-content: flex-end;
+		text-align: right;
+	}
+
+	.docs .pipeline-stage {
+		gap: 12px;
+	}
+
+	.docs .prose h2 {
+		font-size: 26px;
+		text-wrap: wrap;
+	}
+
+	.docs .notice-title {
+		display: flex;
+		align-items: flex-start;
+	}
+
+	.docs .notice-title .icon {
+		margin-top: 4px;
+	}
+}

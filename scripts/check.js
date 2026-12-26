@@ -46,7 +46,29 @@ try {
 				await page.fill('#release-filter', 'no_match_735')
 				await page.waitForSelector('#none')
 			}
-			assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), true, path)
+			const layout = await page.evaluate(async () => {
+				await document.fonts.ready
+				await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+				const viewport = window.innerWidth
+				const actual = Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)
+				if (actual <= viewport + 1) return { viewport, actual }
+				const offenders = []
+				for (const el of document.body.querySelectorAll('*')) {
+					const rect = el.getBoundingClientRect()
+					if (!rect.width || rect.right <= viewport + 1) continue
+					if (el.parentElement?.closest('pre, .table-container')) continue
+					offenders.push({
+						element: el.tagName + (el.id ? '#' + el.id : ''),
+						classes: el.className,
+						right: Math.round(rect.right),
+						width: Math.round(rect.width),
+						text: el.textContent.trim().slice(0, 48)
+					})
+					if (offenders.length === 12) break
+				}
+				return { viewport, actual, offenders }
+			})
+			assert.ok(layout.actual <= layout.viewport + 1, path + ' ' + JSON.stringify(layout))
 		}
 	}
 	assert.deepEqual(errors, [])
