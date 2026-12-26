@@ -130,3 +130,40 @@ details,.notice,.docs-card {
 	overflow-wrap: anywhere;
 }
 
+.docs-card-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 18px;
+	border-radius: 12px;
+	background: #996aff18;
+	color: var(--accent);
+}
+
+.docs-card-icon .icon {
+	width: 26px;
+	height: 26px;
+}
+
+.docs-card-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.docs-card-action .icon {
+	width: 16px;
+	height: 16px;
+	transition: transform 0.2s ease;
+}
+
+.docs-card:hover .docs-card-action .icon {
+	transform: translateX(5px);
+}
+
+.docs-card:hover {
+	border-color: var(--accent);
+	transform: translateY(-3px);
+}
