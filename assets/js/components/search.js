@@ -8,7 +8,10 @@ function render() {
 		if (!title.toLowerCase().includes(input.value.trim().toLowerCase())) continue
 		const link = document.createElement('a')
 		link.href = url
-		link.textContent = title
+		const arrow = document.createElement('span')
+		arrow.className = 'icon i-chevron-right'
+		arrow.setAttribute('aria-hidden', 'true')
+		link.append(title, arrow)
 		link.onclick = () => panel.close()
 		results.append(link)
 	}

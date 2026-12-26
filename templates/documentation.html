@@ -4,7 +4,7 @@
 		<aside>
 			<small>Documentation</small>
 			{% for label,path in pages %}
-				<a href="{{ docs+path }}" {% if url==docs+path %}aria-current="page"{% endif %}>{{ label }}</a>
+				<a href="{{ docs+path }}" {% if url==docs+path %}aria-current="page"{% endif %}>{{ icon(['book','download','settings','cpu'][loop.index0]) }} {{ label }}</a>
 			{% endfor %}
 			<small>On this page</small>
 			<nav id="toc"></nav>
@@ -14,7 +14,7 @@
 			<h1>{{ title }}</h1>
 			{% if extra %}
 				<details open>
-					<summary>From the repository · {{ sha[:7] }}</summary>
+					<summary>{{ icon('chevron-down') }} From the repository · {{ sha[:7] }}</summary>
 					{{ md(extra)|safe }}
 				</details>
 			{% endif %}

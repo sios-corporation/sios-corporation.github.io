@@ -18,11 +18,11 @@
 		</div>
 		<div id="interface-title">
 			<div class="tabs">
-				<button aria-pressed="true" data-shot="boot-menu">Graphical</button>
+				<button aria-pressed="true" data-shot="boot-menu">{{ icon('monitor') }} Graphical</button>
 				{% if tui %}
-					<button aria-pressed="false" data-shot="tui-boot-menu">Text mode</button>
+					<button aria-pressed="false" data-shot="tui-boot-menu">{{ icon('keyboard') }} Text mode</button>
 				{% endif %}
-				<button aria-pressed="false" data-shot="boot-test">Boot test</button>
+				<button aria-pressed="false" data-shot="boot-test">{{ icon('terminal') }} Boot test</button>
 			</div>
 			<a class="monitor" data-preview href="{{ b }}assets/boot-menu.png">
 				<img src="{{ b }}assets/boot-menu.png" alt="Graphical boot menu">
@@ -32,7 +32,7 @@
 	<section class="wrap stats">
 		{% for label,value in [('Stars',repo.stargazers_count),('Forks',repo.forks_count),('License',repo.license.spdx_id if repo.license else 'See LICENSE'),('Development',dev),('Commit',sha[:7])] %}
 			<div>
-				<small>{{ label }}</small>
+				<small>{{ icon(['star','git-fork','shield','tag','git-commit'][loop.index0]) }} {{ label }}</small>
 				<strong>
 					{% if label=='Commit' %}
 						<a href="{{ repo.html_url }}/commit/{{ sha }}">{{ value }}</a>
@@ -48,19 +48,19 @@
 		<div class="grid">
 			{% for id,name,body in [('handoff-title','Native Linux','Load the kernel and initrd, build the boot parameters and transfer control to Linux.'),('efi','EFI chainloading','Start another EFI application, including Windows Boot Manager, from a configured entry.'),('hardware-title','Display support','SIOS tries GOP, then UGA, then a text menu on the UEFI console.')] %}
 				<article id="{{ id }}">
-					<small>0{{ loop.index }}</small>
+					{{ icon(['terminal','layers','monitor'][loop.index0]) }}
 					<h3>{{ name }}</h3>
 					<p>{{ body }}</p>
 				</article>
 			{% endfor %}
 		</div>
-		<a class="textlink" href="{{ docs }}architecture.html">Explore architecture →</a>
+		<a class="textlink" href="{{ docs }}architecture.html">Explore architecture {{ icon('arrow-right') }}</a>
 	</section>
 	<section class="wrap block" id="configuration-title">
-		<h2>Boot configuration</h2>
+		<h2>{{ icon('settings') }} Boot configuration</h2>
 		<p>Example from the default branch. Replace the sample UUID and paths before use.</p>
 		<pre><code>{{ config }}</code></pre>
-		<a href="{{ docs }}configuration.html" class="textlink">Configuration reference →</a>
+		<a href="{{ docs }}configuration.html" class="textlink">Configuration reference {{ icon('arrow-right') }}</a>
 	</section>
 	<section class="wrap block" id="download-title">
 		<div class="eyebrow">Latest stable</div>
@@ -72,6 +72,6 @@
 		</p>
 		{% set release=latest %}
 		{% include 'templates/download.html' %}
-		<a class="textlink" href="{{ b }}releases.html">All releases →</a>
+		<a class="textlink" href="{{ b }}releases.html">All releases {{ icon('arrow-right') }}</a>
 	</section>
 {% endblock %}

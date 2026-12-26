@@ -63,3 +63,138 @@
 	--svg: url(/assets/icons/terminal.svg);
 }
 
+
+.i-sun {
+	--svg: url(/assets/icons/sun.svg);
+}
+
+.i-moon {
+	--svg: url(/assets/icons/moon.svg);
+}
+
+.i-chevron-right {
+	--svg: url(/assets/icons/chevron-right.svg);
+}
+
+.i-chevron-down {
+	--svg: url(/assets/icons/chevron-down.svg);
+}
+
+.i-arrow-left {
+	--svg: url(/assets/icons/arrow-left.svg);
+}
+
+.i-file {
+	--svg: url(/assets/icons/file.svg);
+}
+
+.i-folder {
+	--svg: url(/assets/icons/folder.svg);
+}
+
+.i-memory {
+	--svg: url(/assets/icons/memory.svg);
+}
+
+.i-hard-drive {
+	--svg: url(/assets/icons/hard-drive.svg);
+}
+
+.i-monitor {
+	--svg: url(/assets/icons/monitor.svg);
+}
+
+.i-keyboard {
+	--svg: url(/assets/icons/keyboard.svg);
+}
+
+.i-shield {
+	--svg: url(/assets/icons/shield.svg);
+}
+
+.i-clock {
+	--svg: url(/assets/icons/clock.svg);
+}
+
+.i-git-commit {
+	--svg: url(/assets/icons/git-commit.svg);
+}
+
+.i-git-fork {
+	--svg: url(/assets/icons/git-fork.svg);
+}
+
+.i-star {
+	--svg: url(/assets/icons/star.svg);
+}
+
+.i-tag {
+	--svg: url(/assets/icons/tag.svg);
+}
+
+.i-info {
+	--svg: url(/assets/icons/info.svg);
+}
+
+.i-warning {
+	--svg: url(/assets/icons/warning.svg);
+}
+
+.icon {
+	vertical-align: -0.16em;
+	pointer-events: none;
+}
+
+.snippet .icon, .tabs .icon, #results .icon, small .icon,
+.badge .icon, aside .icon, footer .icon, .docs-pagination .icon {
+	width: 16px;
+	height: 16px;
+}
+
+#search [data-close], #viewer [data-close] {
+	display: grid;
+	place-items: center;
+}
+
+#search [data-close] {
+	width: 32px;
+	height: 32px;
+	color: var(--muted);
+}
+
+#search [data-close]:hover {
+	color: var(--text);
+}
+
+#search #results a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+#results .icon, .stats .icon, aside .icon, .prose td .icon,
+.prose section h2 .icon, #configuration-title h2 .icon {
+	color: var(--accent);
+}
+
+.prose section h2 .icon, #configuration-title h2 .icon {
+	width: .8em;
+	height: .8em;
+	margin-right: .12em;
+	vertical-align: -.06em;
+}
+
+.release h2 .icon {
+	width: .65em;
+	height: .65em;
+	vertical-align: baseline;
+}
+
+.badge.release-version::before {
+	display: none;
+}
+
+.snippet .i-check {
+	color: #93e6c0;
+}

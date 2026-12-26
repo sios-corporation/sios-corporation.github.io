@@ -3,7 +3,7 @@
 {% set description='SIOS Bootloader · Installation for x86_64 UEFI systems.' %}
 {% block article %}
 	<section class="installation-step" id="requirements">
-		<h2>Requirements</h2>
+		<h2>{{ icon('cpu') }} Requirements</h2>
 		<ul>
 			<li>An x86_64 processor.</li>
 			<li>64-bit UEFI firmware.</li>
@@ -12,7 +12,7 @@
 			<li>A compatible Linux kernel or EFI application.</li>
 		</ul>
 		<div class="notice notice-warning">
-			<strong class="notice-title">Before installation</strong>
+			<strong class="notice-title">{{ icon('warning') }} Before installation</strong>
 			<p>
 				Back up your EFI system partition and
 				            keep a working alternative boot entry.
@@ -36,11 +36,11 @@ findmnt -no UUID /</code></pre>
 		</p>
 	</section>
 	<section class="installation-step" id="download">
-		<h2>Download SIOS</h2>
+		<h2>{{ icon('download') }} Download SIOS</h2>
 		<p>Download the official x86_64 UEFI executable
 			        and its accompanying release files.</p>
 		<a class="button button-primary" href="../releases.html">
-			<span class="icon i-download"></span>
+			{{ icon('download') }}
 			Download SIOS Bootloader
 		</a>
 		<h3>Required files</h3>
@@ -75,9 +75,9 @@ sha256sum -c SHA256SUMS</code></pre>
 			        checksum verification before proceeding.</p>
 	</section>
 	<section class="installation-step" id="upgrade">
-		<h2>Upgrade an existing installation</h2>
+		<h2>{{ icon('layers') }} Upgrade an existing installation</h2>
 		<div class="notice notice-success">
-			<strong class="notice-title">Critical EFI handoff fix</strong>
+			<strong class="notice-title">{{ icon('check') }} Critical EFI handoff fix</strong>
 			<p>
 				Version 2.1.0 restores EFI boot information
 				            and corrects the transition page mappings
@@ -106,7 +106,7 @@ sync</code></pre>
 		<a class="link" href="../releases.html#efi-handoff">Read the complete EFI handoff release notes</a>
 	</section>
 	<section class="installation-step" id="build">
-		<h2>Build from source</h2>
+		<h2>{{ icon('terminal') }} Build from source</h2>
 		<p>
 			Skip this section when using a precompiled
 			        release. Building requires Git, Rust and rustup.
@@ -130,7 +130,7 @@ cp target/x86_64-unknown-uefi/release/sios-bootloader.efi BOOTX64.EFI</code></pr
 			        on your EFI system partition.</p>
 	</section>
 	<section class="installation-step" id="install">
-		<h2>Install the bootloader</h2>
+		<h2>{{ icon('hard-drive') }} Install the bootloader</h2>
 		<h3>Directory structure</h3>
 		<div class="code-block">
 			<pre><code>/boot/
@@ -162,18 +162,18 @@ sync</code></pre>
 		</p>
 		<a class="link" href="configuration.html">
 			Read the configuration reference
-			<span class="icon i-arrow-right"></span>
+			{{ icon('arrow-right') }}
 		</a>
 	</section>
 	<section class="installation-step" id="firmware">
-		<h2>Register a UEFI boot entry</h2>
+		<h2>{{ icon('settings') }} Register a UEFI boot entry</h2>
 		<p>
 			Start SIOS through the firmware Boot from File
 			        option or register an EFI boot entry using
 			        efibootmgr.
 		</p>
 		<div class="notice notice-warning">
-			<strong class="notice-title">Check the device first</strong>
+			<strong class="notice-title">{{ icon('warning') }} Check the device first</strong>
 			<p>
 				This example assumes that the EFI system
 				            partition is partition 1 on /dev/nvme0n1.
@@ -197,7 +197,7 @@ sudo efibootmgr -v</code></pre>
 		</p>
 	</section>
 	<section class="installation-step" id="boot">
-		<h2>First boot</h2>
+		<h2>{{ icon('keyboard') }} First boot</h2>
 		<div class="table-container">
 			<table class="docs-table">
 				<thead>
@@ -248,23 +248,23 @@ sudo efibootmgr -v</code></pre>
 		</p>
 	</section>
 	<section id="troubleshooting">
-		<h2>Troubleshooting</h2>
+		<h2>{{ icon('warning') }} Troubleshooting</h2>
 		<details class="installation-faq">
-			<summary>Firmware refuses to start SIOS</summary>
+			<summary>{{ icon('chevron-down') }} Firmware refuses to start SIOS</summary>
 			<p>
 				Check firmware architecture, Secure Boot
 				            policy, executable integrity and the EFI path.
 			</p>
 		</details>
 		<details class="installation-faq">
-			<summary>Configuration file cannot be loaded</summary>
+			<summary>{{ icon('chevron-down') }} Configuration file cannot be loaded</summary>
 			<p>
 				Ensure that /EFI/SIOS/cfg/config.sios exists
 				            on the same volume as the executable.
 			</p>
 		</details>
 		<details class="installation-faq">
-			<summary>Linux cannot mount its root filesystem</summary>
+			<summary>{{ icon('chevron-down') }} Linux cannot mount its root filesystem</summary>
 			<p>
 				Verify the root UUID, initramfs image and
 				            kernel arguments. Encrypted filesystems and
@@ -272,7 +272,7 @@ sudo efibootmgr -v</code></pre>
 			</p>
 		</details>
 		<details class="installation-faq">
-			<summary>EFI variables are unavailable</summary>
+			<summary>{{ icon('chevron-down') }} EFI variables are unavailable</summary>
 			<p>
 				Verify that you are running version 2.1.0
 				            or newer. Check EFI kernel support, runtime
@@ -280,7 +280,7 @@ sudo efibootmgr -v</code></pre>
 			</p>
 		</details>
 		<details class="installation-faq">
-			<summary>Unexpected restart during kernel boot</summary>
+			<summary>{{ icon('chevron-down') }} Unexpected restart during kernel boot</summary>
 			<p>
 				Use a known working fallback boot entry.
 				            Verify the executable version and review
@@ -291,12 +291,12 @@ sudo efibootmgr -v</code></pre>
 	<nav class="docs-pagination" aria-label="Documentation pages">
 		<a class="docs-pagination-link" href="index.html">
 			<span>Previous</span>
-			← Introduction
+			{{ icon('arrow-left') }} Introduction
 		</a>
 		<a class="docs-pagination-link docs-pagination-next"
 		       href="configuration.html">
 			<span>Next</span>
-			Configuration →
+			Configuration {{ icon('arrow-right') }}
 		</a>
 	</nav>
 {% endblock %}

@@ -3,8 +3,8 @@
 		<span id="efi-handoff"></span>
 	{% endif %}
 	<div class="row">
-		<span class="badge">{{ release.tag_name }}</span>
-		<small>{{ (release.published_at or '')[:10] }}</small>
+		<span class="badge release-version">{{ icon('tag') }} {{ release.tag_name }}</span>
+		<small>{{ icon('clock') }} {{ (release.published_at or '')[:10] }}</small>
 		{% if release.id==latest.id %}
 			Latest stable
 		{% elif release.prerelease %}
@@ -12,7 +12,7 @@
 		{% endif %}
 	</div>
 	<h2>
-		<a href="{{ release.html_url }}">{{ release.name or release.tag_name }} ↗</a>
+		<a href="{{ release.html_url }}">{{ release.name or release.tag_name }} {{ icon('external-link') }}</a>
 	</h2>
 	{{ md((release.body or '')|replace('https://n3rz4s.github.io',site.base))|safe }}
 	{% include 'templates/download.html' %}

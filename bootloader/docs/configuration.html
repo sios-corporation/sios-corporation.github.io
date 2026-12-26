@@ -3,7 +3,7 @@
 {% set description='SIOS Bootloader · Configuration for x86_64 UEFI systems.' %}
 {% block article %}
 	<section id="overview">
-		<h2>Configuration overview</h2>
+		<h2>{{ icon('settings') }} Configuration overview</h2>
 		<p>
 			SIOS Bootloader reads its configuration from
 			        an external declarative configuration file
@@ -21,7 +21,7 @@
 			<pre><code>/boot/EFI/SIOS/cfg/config.sios</code></pre>
 		</div>
 		<div class="notice notice-success">
-			<strong class="notice-title">Version 2.1.0 compatibility</strong>
+			<strong class="notice-title">{{ icon('check') }} Version 2.1.0 compatibility</strong>
 			<p>
 				Existing version 2.0.0 boot configurations
 				            remain compatible. The EFI handoff fix
@@ -30,7 +30,7 @@
 		</div>
 	</section>
 	<section id="example">
-		<h2>Complete configuration example</h2>
+		<h2>{{ icon('file') }} Complete configuration example</h2>
 		<p>This configuration defines a native Linux
 			        entry and a Windows Boot Manager entry.</p>
 		<div class="code-block">
@@ -72,7 +72,7 @@
 }</code></pre>
 		</div>
 		<div class="notice notice-warning">
-			<strong class="notice-title">Replace example values</strong>
+			<strong class="notice-title">{{ icon('warning') }} Replace example values</strong>
 			<p>
 				Replace the example root UUID, kernel paths,
 				            initrd paths and kernel arguments with those
@@ -81,7 +81,7 @@
 		</div>
 	</section>
 	<section id="entries">
-		<h2>Boot entries</h2>
+		<h2>{{ icon('layers') }} Boot entries</h2>
 		<p>Each entry defines an independent boot target
 			        and its graphical interface binding.</p>
 		<div class="table-container">
@@ -175,7 +175,7 @@
 			        for automatic boot.</p>
 	</section>
 	<section id="targets">
-		<h2>Boot targets</h2>
+		<h2>{{ icon('terminal') }} Boot targets</h2>
 		<h3>Native Linux</h3>
 		<p>
 			The native Linux backend prepares the Linux
@@ -238,7 +238,7 @@ initrd: "/initramfs-linux.img"</code></pre>
 		</div>
 	</section>
 	<section id="volumes">
-		<h2>Storage volumes</h2>
+		<h2>{{ icon('hard-drive') }} Storage volumes</h2>
 		<p>
 			Volume selectors determine where SIOS searches
 			        for the configured kernel or EFI executable.
@@ -280,7 +280,7 @@ initrd: "/initramfs-linux.img"</code></pre>
 			        the selected kernel volume.</p>
 	</section>
 	<section id="root">
-		<h2>Root filesystem UUID</h2>
+		<h2>{{ icon('folder') }} Root filesystem UUID</h2>
 		<p>
 			The
 			<code>root-uuid</code>
@@ -302,7 +302,7 @@ initrd: "/initramfs-linux.img"</code></pre>
 lsblk -o NAME,FSTYPE,MOUNTPOINTS,UUID,PARTUUID</code></pre>
 		</div>
 		<div class="notice notice-warning">
-			<strong class="notice-title">Conflicting root arguments</strong>
+			<strong class="notice-title">{{ icon('warning') }} Conflicting root arguments</strong>
 			<p>
 				Do not specify root-uuid together with an
 				            existing root= kernel argument. The parser
@@ -317,7 +317,7 @@ lsblk -o NAME,FSTYPE,MOUNTPOINTS,UUID,PARTUUID</code></pre>
 		</p>
 	</section>
 	<section id="timeout">
-		<h2>Automatic boot</h2>
+		<h2>{{ icon('clock') }} Automatic boot</h2>
 		<p>Automatic boot starts the selected default
 			        entry when the countdown reaches zero.</p>
 		<h3>Simple timeout</h3>
@@ -382,7 +382,7 @@ timeout {
 		</div>
 	</section>
 	<section id="limits">
-		<h2>Configuration limits</h2>
+		<h2>{{ icon('info') }} Configuration limits</h2>
 		<div class="table-container">
 			<table class="docs-table">
 				<thead>
@@ -439,12 +439,12 @@ timeout {
 	<nav class="docs-pagination" aria-label="Documentation pages">
 		<a class="docs-pagination-link" href="installation.html">
 			<span>Previous</span>
-			← Installation
+			{{ icon('arrow-left') }} Installation
 		</a>
 		<a class="docs-pagination-link docs-pagination-next"
 		       href="architecture.html">
 			<span>Next</span>
-			Architecture →
+			Architecture {{ icon('arrow-right') }}
 		</a>
 	</nav>
 {% endblock %}

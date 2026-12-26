@@ -46,12 +46,12 @@
 			<div class="row">
 				{{ icon('search') }}
 				<input placeholder="Search SIOS" aria-label="Search the site">
-				<button data-close>Esc</button>
+				<button data-close aria-label="Close search" title="Esc">{{ icon('close') }}</button>
 			</div>
 			<div id="results"></div>
 		</dialog>
 		<dialog id="viewer">
-			<button data-close aria-label="Close image">×</button>
+			<button data-close aria-label="Close image">{{ icon('close') }}</button>
 			<img alt="Enlarged preview">
 		</dialog>
 		<div id="toast" role="status"></div>

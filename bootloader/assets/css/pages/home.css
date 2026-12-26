@@ -84,3 +84,24 @@
 	}
 }
 
+
+.tabs {
+	flex-wrap: wrap;
+}
+
+.tabs button {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+@media (max-width: 460px) {
+	.tabs {
+		gap: 4px;
+	}
+	.tabs button {
+		padding: 6px 5px;
+		font-size: 13px;
+		gap: 4px;
+	}
+}

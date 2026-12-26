@@ -3,7 +3,7 @@
 {% set description='SIOS Bootloader · Architecture for x86_64 UEFI systems.' %}
 {% block article %}
 	<section id="overview">
-		<h2>Architecture overview</h2>
+		<h2>{{ icon('cpu') }} Architecture overview</h2>
 		<p>
 			SIOS Bootloader consists of independent
 			        subsystems responsible for firmware interaction,
@@ -19,7 +19,7 @@
 		</p>
 	</section>
 	<section id="pipeline">
-		<h2>Native Linux boot pipeline</h2>
+		<h2>{{ icon('git-fork') }} Native Linux boot pipeline</h2>
 		<div class="pipeline">
 			<div class="pipeline-stage">
 				<span class="pipeline-number">01</span>
@@ -130,13 +130,13 @@
 		</div>
 	</section>
 	<section id="display">
-		<h2>Display selection</h2>
+		<h2>{{ icon('monitor') }} Display selection</h2>
 		<p>
 			SIOS tries GOP handles first and UGA handles next. If graphical rendering fails, the menu uses the UEFI text console. The serial log identifies the active backend with [VIDEO] GOP, [VIDEO] UGA or [VIDEO] TUI. Text output requires a functional firmware console.
 		</p>
 	</section>
 	<section id="backends">
-		<h2>Boot backends</h2>
+		<h2>{{ icon('layers') }} Boot backends</h2>
 		<div class="architecture-module">
 			<h3>Native Linux</h3>
 			<p>
@@ -159,7 +159,7 @@
 		</div>
 	</section>
 	<section id="memory">
-		<h2>Memory management</h2>
+		<h2>{{ icon('memory') }} Memory management</h2>
 		<h3>Physical memory</h3>
 		<p>
 			The physical memory allocator processes UEFI
@@ -202,7 +202,7 @@
 		</p>
 	</section>
 	<section id="compatibility">
-		<h2>Linux boot protocol compatibility</h2>
+		<h2>{{ icon('shield') }} Linux boot protocol compatibility</h2>
 		<p>
 			The minimum supported native Linux boot protocol
 			        version is 2.12. SIOS evaluates the actual image
@@ -245,7 +245,7 @@
 			</table>
 		</div>
 		<div class="notice">
-			<strong class="notice-title">Forward compatibility</strong>
+			<strong class="notice-title">{{ icon('info') }} Forward compatibility</strong>
 			<p>
 				Newer protocol versions are evaluated through
 				            known compatible fields. Successful execution
@@ -254,7 +254,7 @@
 		</div>
 	</section>
 	<section id="handoff">
-		<h2>Native kernel handoff</h2>
+		<h2>{{ icon('terminal') }} Native kernel handoff</h2>
 		<p>
 			SIOS loads the transition page tables into
 			<code>CR3</code>, places the physical address
@@ -367,9 +367,9 @@
 		</figure>
 	</section>
 	<section id="efi-fix">
-		<h2>Critical EFI handoff fix</h2>
+		<h2>{{ icon('check') }} Critical EFI handoff fix</h2>
 		<div class="notice">
-			<strong class="notice-title">Resolved in v2.1.0</strong>
+			<strong class="notice-title">{{ icon('check') }} Resolved in v2.1.0</strong>
 			<p>
 				Version 2.1.0 restores EFI boot information
 				            and corrects missing EFI transition mappings.
@@ -429,7 +429,7 @@ CPU Reset</code></pre>
 		<a class="link" href="../releases.html#efi-handoff">Read the complete release notes</a>
 	</section>
 	<section id="modules">
-		<h2>Source modules</h2>
+		<h2>{{ icon('folder') }} Source modules</h2>
 		<div class="table-container">
 			<table class="docs-table">
 				<thead>
@@ -520,12 +520,12 @@ CPU Reset</code></pre>
 	<nav class="docs-pagination" aria-label="Documentation pages">
 		<a class="docs-pagination-link" href="configuration.html">
 			<span>Previous</span>
-			← Configuration
+			{{ icon('arrow-left') }} Configuration
 		</a>
 		<a class="docs-pagination-link docs-pagination-next"
 		       href="../releases.html">
 			<span>Next</span>
-			Releases →
+			Releases {{ icon('arrow-right') }}
 		</a>
 	</nav>
 {% endblock %}

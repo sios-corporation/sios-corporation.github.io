@@ -6,6 +6,6 @@
 			<small>{{ asset.size|filesizeformat(true) }} · {{ asset.download_count }} downloads</small>
 		</a>
 	{% else %}
-		<a href="{{ release.html_url }}">View source archives ↗</a>
+		<a href="{{ release.html_url }}">View source archives {{ icon('external-link') }}</a>
 	{% endfor %}
 </div>
