@@ -1,25 +1,102 @@
 {% extends 'templates/base.html' %}
+
 {% block content %}
-	<div class="wrap docs block">
-		<aside>
-			<small>Documentation</small>
-			{% for label,path in pages %}
-				<a href="{{ docs+path }}" {% if url==docs+path %}aria-current="page"{% endif %}>{{ icon(['book','download','settings','cpu'][loop.index0]) }} {{ label }}</a>
-			{% endfor %}
-			<small>On this page</small>
-			<nav id="toc"></nav>
-		</aside>
-		<article class="prose">
-			<div class="eyebrow">SIOS Bootloader / {{ tag }}</div>
-			<h1>{{ title }}</h1>
-			{% if extra %}
-				<details open>
-					<summary>{{ icon('chevron-down') }} From the repository · {{ sha[:7] }}</summary>
-					{{ md(extra)|safe }}
-				</details>
-			{% endif %}
-			{% block article %}
-			{% endblock %}
-		</article>
-	</div>
+<div class="wrap docs block">
+    <aside>
+        <small>Documentation</small>
+
+        {% for label, path in pages %}
+            <a
+                href="{{ docs ~ path }}"
+                {% if url == docs ~ path %}
+                    aria-current="page"
+                {% endif %}
+            >
+                {{ icon([
+                    'book',
+                    'download',
+                    'settings',
+                    'cpu'
+                ][loop.index0]) }}
+
+                {{ label }}
+            </a>
+        {% endfor %}
+
+        <small>On this page</small>
+
+        <nav id="toc"></nav>
+    </aside>
+
+    <article class="prose">
+        <div class="eyebrow">
+            SIOS Bootloader / {{ dev }} / {{ sha[:7] }}
+        </div>
+
+        {% set parts = md(extra).split('<h2>') %}
+
+        {{ parts[0]|safe }}
+
+        {% for part in parts[1:] %}
+            {% set heading, body = part.split('</h2>', 1) %}
+
+            <section
+                id="{{ heading|striptags|lower|replace(' ', '-') }}"
+            >
+                <h2>{{ heading|safe }}</h2>
+
+                {{ body|safe }}
+
+                {% if url == docs and loop.first %}
+                    {% for image, alt in [
+                        ('boot-menu', 'Graphical menu'),
+                        ('tui-boot-menu', 'Text menu'),
+                        ('boot-test', 'Linux boot test')
+                    ] %}
+                        {% if image != 'tui-boot-menu' or tui %}
+                            <figure>
+                                <img
+                                    src="{{ b }}assets/{{ image }}.png"
+                                    alt="{{ alt }}"
+                                    loading="lazy"
+                                >
+
+                                <figcaption>
+                                    {{ alt }}
+                                </figcaption>
+                            </figure>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </section>
+        {% endfor %}
+
+        <nav
+            class="docs-pagination"
+            aria-label="Documentation pages"
+        >
+            {% for label, path in pages %}
+                {% if url == docs ~ path %}
+
+                    {% if not loop.first %}
+                        <a
+                            href="{{ docs ~ pages[loop.index0 - 1][1] }}"
+                        >
+                            ← {{ pages[loop.index0 - 1][0] }}
+                        </a>
+                    {% endif %}
+
+                    {% if not loop.last %}
+                        <a
+                            href="{{ docs ~ pages[loop.index][1] }}"
+                        >
+                            {{ pages[loop.index][0] }} →
+                        </a>
+                    {% endif %}
+
+                {% endif %}
+            {% endfor %}
+        </nav>
+    </article>
+</div>
 {% endblock %}
